@@ -1,6 +1,9 @@
 from openai import OpenAI
 import requests
 import json
+from dotenv import load_dotenv
+import os
+load_dotenv()
 
 # === Configuration ===
 OLLAMA_URL = "http://localhost:11434/api/generate"
@@ -23,7 +26,7 @@ ollama_response = requests.post(OLLAMA_URL, json=ollama_payload)
 llama_text = ollama_response.json().get("response", "")
 
 # === OpenAI generation ===
-client = OpenAI(api_key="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")  # Replace with your actual API key
+client = OpenAI(api_key=os.getenv("OPEN_AI_KEY"))  # Replace with your actual API key
 openai_response = client.chat.completions.create(
     model=OPENAI_MODEL,
     messages=[{"role": "user", "content": prompt}],
